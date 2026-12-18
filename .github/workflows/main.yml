@@ -1,13 +1,14 @@
-name: Build APK
+name: Build Android APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,18 +19,23 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Download source from Drive
-        run: |
-          pip install gdown
-          gdown 1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h -O source.zip
-          unzip source.zip -d source_code
+      - name: Install gdown
+        run: pip install gdown
 
-      - name: Build APK
+      - name: Download source code from Google Drive
         run: |
-          GRADLEW_PATH=$(find source_code -name "gradlew" -type f | head -n 1)
-          PROJECT_DIR=$(dirname "$GRADLEW_PATH")
-          echo "Found gradlew in: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
+          mkdir -p source_code
+          gdown 1RqVmKT32AdD3pig09zx8p-nmzqVAeO68 -O source.zip
+          unzip -q source.zip -d source_code
+
+      - name: Build Debug APK
+        run: |
+          cd source_code
+          # Agar zip ke andar ek extra folder ho to andar jane ke liye
+          if [ ! -f "gradlew" ]; then
+            GRADLEW_DIR=$(find . -maxdepth 2 -name "gradlew" -printf "%h\n" | head -n 1)
+            cd "$GRADLEW_DIR"
+          fi
           chmod +x gradlew
           ./gradlew assembleDebug
 
