@@ -1,9 +1,10 @@
 name: Build APK
+
 on:
   push:
     branches:
-
       - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +14,7 @@ jobs:
 
       - name: Download source from Drive
         run: |
-          wget -O source.zip "https://drive.google.com/file/d/1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h/view?usp=drivesdk"
+          wget -O source.zip "https://drive.google.com/uc?export=download&id=1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h"
           unzip source.zip -d source_code
 
       - name: Build APK
