@@ -1,0 +1,39 @@
+name: Build APK
+
+on:
+
+push:
+
+branches:
+
+- main
+
+jobs:
+
+build:
+
+runs-on: ubuntu-latest
+
+steps:
+
+- name: Checkout repository
+
+uses: actions/checkout@v4
+
+- name: Download source from Drive
+
+run: |
+
+wget -O source.zip
+
+"https://drive.google.com/file/d/1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h/view?usp=drivesdk"
+
+unzip source.zip -d source_code
+
+- name: Build APK
+
+working-directory: source_code run: |
+
+chmod +x gradlew
+
+./gradlew assembleDebug
