@@ -14,7 +14,8 @@ jobs:
 
       - name: Download source from Drive
         run: |
-          wget -O source.zip "https://drive.google.com/uc?export=download&id=1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h"
+          pip install gdown
+          gdown 1MbF6WzYfxbgL_gQew67aC44JFwQaPi8h -O source.zip
           unzip source.zip -d source_code
 
       - name: Build APK
